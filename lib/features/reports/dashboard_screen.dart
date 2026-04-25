@@ -6,6 +6,7 @@ import '../../shared/models/enums.dart';
 import '../../shared/models/trip.dart';
 import '../../shared/widgets/section_header.dart';
 import '../trips/trip_providers.dart';
+import 'monthly_summary_screen.dart';
 import 'trip_pnl_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -15,7 +16,20 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tripsAsync = ref.watch(tripListProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Dashboard')),
+      appBar: AppBar(
+        title: const Text('Dashboard'),
+        actions: [
+          IconButton(
+            tooltip: 'Monthly summary',
+            icon: const Icon(Icons.insights_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => const MonthlySummaryScreen(),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: tripsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error: $e')),

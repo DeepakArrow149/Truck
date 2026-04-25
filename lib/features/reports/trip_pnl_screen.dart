@@ -7,6 +7,7 @@ import '../../shared/widgets/labeled_row.dart';
 import '../../shared/widgets/section_header.dart';
 import '../expenses/expense_providers.dart';
 import '../trips/trip_providers.dart';
+import 'trip_sheet_export.dart';
 
 class TripPnlScreen extends ConsumerWidget {
   const TripPnlScreen({super.key, required this.tripId});
@@ -19,7 +20,23 @@ class TripPnlScreen extends ConsumerWidget {
     final categoryAsync = ref.watch(expenseByCategoryProvider(tripId));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Trip P&L')),
+      appBar: AppBar(
+        title: const Text('Trip P&L'),
+        actions: [
+          IconButton(
+            tooltip: 'Preview / print',
+            icon: const Icon(Icons.print_outlined),
+            onPressed: () =>
+                TripSheetExport.preview(context, ref, tripId: tripId),
+          ),
+          IconButton(
+            tooltip: 'Share PDF',
+            icon: const Icon(Icons.share_outlined),
+            onPressed: () =>
+                TripSheetExport.share(context, ref, tripId: tripId),
+          ),
+        ],
+      ),
       body: pnlAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error: $e')),

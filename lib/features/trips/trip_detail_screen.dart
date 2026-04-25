@@ -17,6 +17,7 @@ import '../expenses/expense_providers.dart';
 import '../fuel/fuel_entry_screen.dart';
 import '../fuel/fuel_providers.dart';
 import '../reports/trip_pnl_screen.dart';
+import '../reports/trip_sheet_export.dart';
 import 'trip_providers.dart';
 
 class TripDetailScreen extends ConsumerWidget {
@@ -34,6 +35,12 @@ class TripDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Trip details'),
         actions: [
+          IconButton(
+            tooltip: 'Share PDF',
+            onPressed: () =>
+                TripSheetExport.share(context, ref, tripId: tripId),
+            icon: const Icon(Icons.share_outlined),
+          ),
           IconButton(
             tooltip: 'P&L',
             onPressed: () => Navigator.of(context).push<void>(
